@@ -184,12 +184,14 @@
                 $('#thirdRowCount').text(thirdRowCount);
 
                 let probability = 1;
-                for (let i = 0; i < numbers.length; i++) {
+                for (let i = 0; i <= numbers.length; i++) {
                     probability *= (37 - i) / (37);
                     
                 }
+                nextProbability = probability * (37 - numbers.length) / (37);
                 probability = ((1 - probability) * 100).toFixed(2);
-                $('.probabilidad').text(`${probability}%`);
+                nextProbability = ((1 - nextProbability) * 100).toFixed(2);
+                $('.probabilidad').text(`${probability}% | Próximo: ${nextProbability}%`);
             }
         </script>
 
